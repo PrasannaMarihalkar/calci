@@ -1,11 +1,21 @@
-name: CI/CD pipeline
+name: CI
 
-on: 
-  workflow_dispatch: # Only runs manually if you trigger it
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
 
 jobs:
-  build:
+  test:
     runs-on: ubuntu-latest
     steps:
-      - name: Placeholder step
-        run: echo "This is an empty pipeline. Nothing runs on push or PR."
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install --upgrade pip pytest
+      - run: python -m pytest -v
